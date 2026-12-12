@@ -66,7 +66,7 @@ Evaluation uses the simulators and released policies. Download demonstrations on
 
 ### RMBench data
 
-Run the dataset download in the RMBench environment.
+In the RMBench environment, use the project's download script to fetch [demo_clean](https://huggingface.co/datasets/TianxingChen/RMBench) from Hugging Face.
 
 ```bash
 cd "$HOME/RMBench"
@@ -81,7 +81,7 @@ worldmemory prepare rmbench --source "$RMBENCH_ROOT"
 
 ### RoboMemArena data
 
-Use the full trajectories from the [official dataset](https://github.com/OpenHelix-Team/RoboMemArena). The download command checks file sizes and SHA-256 hashes. Add `--plan` to list the total size before downloading.
+Fetch the [official full trajectories](https://github.com/OpenHelix-Team/RoboMemArena#dataset-structure) from the authors' [ModelScope mirror](https://modelscope.cn/profile/haodong123). The downloader selects only `full_trajectory/` files and verifies their sizes and SHA-256 hashes. Add `--plan` to list the total size before downloading.
 
 ```bash
 python -m world_memory.download_robomemarena --output data/robomemarena/raw

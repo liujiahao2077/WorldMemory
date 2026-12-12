@@ -13,9 +13,9 @@ WorldMemory gives a world action model a persistent memory. As the robot acts, t
 
 ## Checkpoints
 
-| Checkpoint | Use | Training data or paper result |
+| Checkpoint | Use | Paper results |
 |:--|:--|:--|
-| [`worldmemory-base.safetensors`](https://huggingface.co/liujiahao2077/WorldMemory/resolve/main/worldmemory-base.safetensors?download=true) | Post-training on either benchmark | Pretrained on InternData-A1 |
+| [`worldmemory-base.safetensors`](https://huggingface.co/liujiahao2077/WorldMemory/resolve/main/worldmemory-base.safetensors?download=true) | Memory pretraining on InternData-A1 | Initialization for both benchmarks |
 | [`worldmemory-rmbench.safetensors`](https://huggingface.co/liujiahao2077/WorldMemory/resolve/main/worldmemory-rmbench.safetensors?download=true) | RMBench · 9 tasks | **86.67%** success |
 | [`worldmemory-robomemarena.safetensors`](https://huggingface.co/liujiahao2077/WorldMemory/resolve/main/worldmemory-robomemarena.safetensors?download=true) | RoboMemArena · 26 tasks | **82.46%** TSR · **90.83%** CSR |
 
@@ -23,14 +23,13 @@ Each 12.11 GB file contains a complete BF16 model. The two benchmark policies in
 
 ## Installation
 
-Use Linux and a BF16-capable NVIDIA GPU. The commands below use PyTorch 2.7.1 with CUDA 12.8. For other drivers, select the matching [PyTorch build](https://pytorch.org/get-started/locally/).
+Use Linux with an NVIDIA GPU that supports BF16. Install a [CUDA build of PyTorch](https://pytorch.org/get-started/locally/) for your driver.
 
 ```bash
 git clone https://github.com/liujiahao2077/WorldMemory.git
 cd WorldMemory
-python3.10 -m venv .venv
+python3.11 -m venv .venv
 source .venv/bin/activate
-pip install torch==2.7.1 --index-url https://download.pytorch.org/whl/cu128
 pip install -e ".[train]"
 ```
 
@@ -61,7 +60,14 @@ To distribute episodes across GPUs, replace `worldmemory eval` with `torchrun --
 
 ## Post-training
 
-[Prepare the demonstrations](docs/benchmarks.md#demonstrations), then choose `rmbench` or `robomemarena`. Use `--plan` to estimate cache storage before encoding.
+Download demonstrations from the benchmark authors and [prepare the training split](docs/benchmarks.md#demonstrations).
+
+| Benchmark | Official data | Split |
+|:--|:--|:--|
+| RMBench | [Hugging Face](https://huggingface.co/datasets/TianxingChen/RMBench) | 9 tasks × 50 demonstrations |
+| RoboMemArena | [Full trajectories](https://github.com/OpenHelix-Team/RoboMemArena#dataset-structure) · [ModelScope](https://modelscope.cn/profile/haodong123) | 26 tasks × 100 demonstrations |
+
+Set `benchmark` to `rmbench` or `robomemarena`. Use `--plan` to estimate storage before encoding.
 
 ```bash
 benchmark=rmbench
