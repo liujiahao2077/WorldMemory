@@ -1,6 +1,6 @@
 <div align="center">
 
-# WorldMemory
+# WorldMemory (Phoenix-Mem)
 ### Unifying Recall and Prediction in World Action Models
 
 [Project page](https://worldmemory-anonymous.github.io/) &nbsp; · &nbsp; [Hugging Face](https://huggingface.co/liujiahao2077/WorldMemory) &nbsp; · &nbsp; [Evaluation](#evaluation) &nbsp; · &nbsp; [Post-training](#post-training)
@@ -86,6 +86,8 @@ The trainer writes a policy every 5,000 steps and at the final step. Evaluate a 
 
 ## Acknowledgments
 
-WorldMemory uses the frozen [Phoenix encoders](https://huggingface.co/OpenPhoenix/Phoenix-Encoders) and the VAE and UMT5 encoder from [Wan2.2](https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B). We thank the [RMBench](https://github.com/RoboTwin-Platform/RMBench) and [RoboMemArena](https://github.com/OpenHelix-Team/RoboMemArena) teams for their simulators and demonstrations.
+We thank the Phoenix team at Anyverse Dynamics for open-sourcing [Phoenix-MWA](https://github.com/Anyverse-Dynamics/Phoenix-MWA) and the [visual encoders](https://huggingface.co/OpenPhoenix/Phoenix-Encoders) used in WorldMemory.
+
+We also thank the [Wan2.2](https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B) team for the VAE and UMT5 encoder, and the [RMBench](https://github.com/RoboTwin-Platform/RMBench) and [RoboMemArena](https://github.com/OpenHelix-Team/RoboMemArena) teams for their simulators and demonstrations.
 
 The code is released under [Apache 2.0](LICENSE). See [NOTICE](NOTICE) for third-party components.
