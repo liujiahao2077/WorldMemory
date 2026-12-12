@@ -3,7 +3,7 @@
 # WorldMemory (Phoenix-Mem)
 ### Unifying Recall and Prediction in World Action Models
 
-[Project page](https://worldmemory-anonymous.github.io/) &nbsp; · &nbsp; [Hugging Face](https://huggingface.co/liujiahao2077/WorldMemory) &nbsp; · &nbsp; [Evaluation](#evaluation) &nbsp; · &nbsp; [Post-training](#post-training)
+[Project page](https://liujiahao2077.github.io/WorldMemory/) &nbsp; · &nbsp; [Hugging Face](https://huggingface.co/liujiahao2077/WorldMemory) &nbsp; · &nbsp; [Evaluation](#evaluation) &nbsp; · &nbsp; [Post-training](#post-training)
 
 </div>
 
