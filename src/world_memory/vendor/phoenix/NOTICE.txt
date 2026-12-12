@@ -1,0 +1,4 @@
+Phoenix CS-VAE and encoder preprocessing: OpenPhoenix-Team/Phoenix-MWA, commit 31f50d10d84c8e3d1f59db8d31eba988a9d5d0cb, MIT License.
+CS-VAE derives from the FastWAM visual encoder, MIT License.
+DINOv3 inference components: Meta Platforms, Inc. and affiliates, DINOv3 License Agreement.
+Relative Python imports package these inference components within WorldMemory.

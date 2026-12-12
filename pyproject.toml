@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "worldmemory"
+version = "1.0.0"
+description = "WorldMemory: Unifying Recall and Prediction in World Action Models"
+requires-python = ">=3.10"
+readme = "README.md"
+license = {text = "Apache-2.0"}
+dependencies = [
+    "torch>=2.6", "numpy>=1.26,<2", "PyYAML>=6", "safetensors>=0.4", "Pillow>=10",
+    "transformers>=4.57,<5", "sentencepiece>=0.2", "protobuf>=4", "ftfy>=6", "regex", "einops>=0.8",
+    "imageio[ffmpeg]>=2.34", "av>=12", "huggingface-hub>=0.34,<1", "requests>=2.31",
+]
+
+[project.optional-dependencies]
+train = [
+    "accelerate>=1.5,<2", "deepspeed>=0.18,<0.19", "pyarrow>=16", "pandas>=2.1",
+    "h5py>=3.10", "opencv-python-headless>=4.8,<4.12",
+]
+dev = ["pytest>=8", "ruff>=0.11"]
+
+[project.scripts]
+worldmemory = "world_memory.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+world_memory = ["vendor/*.txt", "vendor/phoenix/*.txt", "vendor/phoenix/layers/*.txt"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+exclude = ["src/world_memory/vendor"]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]

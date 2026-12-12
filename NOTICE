@@ -1,0 +1,19 @@
+WorldMemory
+
+The native UMT5 and VAE implementations in src/world_memory/vendor and the
+Wan parameter layout use components from Wan-Video/Wan2.2, Copyright 2024-2025
+The Alibaba Wan Team Authors, licensed under Apache-2.0. See vendor/WAN_LICENSE.txt.
+https://github.com/Wan-Video/Wan2.2
+
+src/world_memory/vendor/image_codec.py contains the RGB image decoder from
+XPolicyLab/XPolicyLab, licensed under Apache-2.0.
+https://github.com/XPolicyLab/XPolicyLab
+
+Native Wan and UMT5 weights, simulator assets and demonstration datasets
+are separately obtained dependencies and retain their original licenses.
+
+The frozen Phoenix visual encoder uses inference components from Phoenix-MWA,
+including its CS-VAE and Meta DINOv3 backbone. Component notices and licenses are
+included under src/world_memory/vendor/phoenix. Their pretrained weights retain
+their respective terms of use.
+https://github.com/OpenPhoenix-Team/Phoenix-MWA
