@@ -3,7 +3,7 @@
 # WorldMemory (Phoenix-Mem)
 ### Unifying Recall and Prediction in World Action Models
 
-[Project page](https://liujiahao2077.github.io/WorldMemory.github.io/) &nbsp; · &nbsp; [Hugging Face](https://huggingface.co/liujiahao2077/WorldMemory) &nbsp; · &nbsp; [Evaluation](#evaluation) &nbsp; · &nbsp; [Post-training](#post-training)
+[Paper](https://arxiv.org/abs/2612.18403) &nbsp; · &nbsp; [Project page](https://liujiahao2077.github.io/WorldMemory.github.io/) &nbsp; · &nbsp; [Hugging Face](https://huggingface.co/liujiahao2077/WorldMemory) &nbsp; · &nbsp; [Evaluation](#evaluation) &nbsp; · &nbsp; [Post-training](#post-training) &nbsp; · &nbsp; [Citation](#citation)
 
 </div>
 
@@ -83,6 +83,20 @@ torchrun --standalone --nproc-per-node=8 -m world_memory train "$benchmark" \
 Training processes each trajectory in order. Memory carries over between decisions and resets at the next episode. The trainer uses BF16, AdamW, ZeRO-1 and a cosine schedule with 5% warmup. `--batch-size` sets the number of trajectories per GPU. Use a new output directory for each run.
 
 The trainer writes a policy every 5,000 steps and at the final step. Evaluate a saved policy by passing its path to `worldmemory eval`.
+
+## Citation
+
+```bibtex
+@misc{liu2026worldmemoryunifyingrecallprediction,
+      title={WorldMemory: Unifying Recall and Prediction in World Action Models},
+      author={Jiahao Liu and Yupeng Zheng and Chaoyue Li and Yuhang Zheng and Zhongpu Xia and Haoran Li and Dongbin Zhao},
+      year={2026},
+      eprint={2612.18403},
+      archivePrefix={arXiv},
+      primaryClass={cs.RO},
+      url={https://arxiv.org/abs/2612.18403},
+}
+```
 
 ## Acknowledgments
 
